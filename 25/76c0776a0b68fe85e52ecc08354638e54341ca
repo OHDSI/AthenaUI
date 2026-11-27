@@ -1,0 +1,35 @@
+helpers/typingsControl.js
+  s_c3aac454aa055e::t_8b4b269e8547fa 19-25
+src/modules/Vocabulary/actions/history.ts
+  s_c3aac454aa055e::t_8b4b269e8547fa 47-48
+src/modules/Auth/components/UserMenu/container.tsx
+  s_c3aac454aa055e::t_05cc31fb28708a 90
+  s_c3aac454aa055e::t_8b4b269e8547fa 94-95
+.dockerignore
+  s_c3aac454aa055e::t_8b4b269e8547fa 6-9
+src/services/Auth.ts
+  s_c3aac454aa055e::t_8b4b269e8547fa 42-55
+src/modules/Auth/components/UserMenu/presenter.tsx
+  s_c3aac454aa055e::t_05cc31fb28708a 100-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2576c0776a0b68fe85e52ecc08354638e54341ca",
+  "prompts": {},
+  "humans": {
+    "h_7f60897e49550e": {
+      "author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  },
+  "sessions": {
+    "s_c3aac454aa055e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a218d5-85dd-7f32-a869-0da225eb4747",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  }
+}
