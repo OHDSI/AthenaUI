@@ -40,6 +40,8 @@
     
     &__download-button-wrapper {
       margin-right: auto;
+      gap: 1rem;
+      flex-wrap: wrap;
       align-items: center;
       display: flex;
     }
