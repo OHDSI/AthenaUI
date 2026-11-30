@@ -45,6 +45,7 @@ function AboutInfo(props: IAboutInfo) {
     buildId,
     vocabularyReleaseVersion,
   } = props;
+  const revision = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(buildId) ? buildId.slice(0, 7) : buildId;
   const currentYear = new Date().getFullYear();
   return (
     <Modal modal={props.modal} title="Athena – OHDSI Vocabularies Repository">
@@ -60,9 +61,11 @@ function AboutInfo(props: IAboutInfo) {
         <p {...classes('line', 'emphasized')}>
           @ 2015-{currentYear}, Odysseus Data Services, Inc. All rights reserved
         </p>
-        {projectVersion && buildNumber &&
+        {projectVersion &&
           <p {...classes('line', ['additional', 'padded'])}>
-            Version { projectVersion }.{ buildNumber }.{ buildId }
+            Version {projectVersion}
+            {buildNumber && buildNumber !== projectVersion && ` (build ${buildNumber})`}
+            {buildId && <span title={buildId}> · {revision}</span>}
           </p>
         }
         <p {...classes('line', ['additional', 'padded'])}>

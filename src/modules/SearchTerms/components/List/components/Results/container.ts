@@ -58,13 +58,14 @@ function mapStateToProps(state: Object): IResultStateProps {
   		query: '',
   	},
   });
-  const downloadingEnabled = searchLocation.query.query && searchLocation.query.query.length > 3;
+  const queryResult = get(state, 'searchTerms.terms.queryResult');
+  const loading = get(state, 'searchTerms.terms.isLoading', false);
+  const keyword = get<string>(searchLocation, 'query.query') || '';
+  const downloadRestriction = get(queryResult, 'csvDownloadRestriction',
+    keyword.length < 3 ? 'Enter at least 3 characters in the search box to download results.' : null);
+  const downloadingEnabled = Boolean(queryResult && !loading && !downloadRestriction);
   const downloadLink = new URI();
   downloadLink.setSearch(searchLocation.query);
-  // query should be 3 letters min
-  if(!searchLocation.query.query || searchLocation.query.query.length < 3) {
-  	downloadLink.removeSearch('query');
-	}
 	const sortBy = get(searchLocation, 'query.sort', 'id');
 
 	return {
@@ -76,6 +77,7 @@ function mapStateToProps(state: Object): IResultStateProps {
 		searchLocation,
 		downloadLink: apiPaths.downloadCsv(downloadLink.search()),
 		downloadingEnabled,
+		downloadRestriction: loading ? null : downloadRestriction,
 		debug
 	};
 }
