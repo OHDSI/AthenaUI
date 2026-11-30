@@ -54,6 +54,7 @@ type SortingParams = {
 interface IResultStateProps {
   searchResults: Term[];
   downloadingEnabled: boolean;
+  downloadRestriction: string;
   sorting: SortingParams;
   searchLocation: locationDescriptor;
   downloadLink: string;
@@ -80,37 +81,30 @@ function Results(props: IResultProps) {
     sorting,
     setSorting,
     downloadingEnabled,
+    downloadRestriction,
   } = props;
   const classes = BEMHelper('search-results');
-  const tooltipClass = BEMHelper('ac-tooltip', false);
+  const managementPanel = (
+    <div {...classes('management-panel')}>
+      <div {...classes('download-button-wrapper')}>
+        <Button
+          {...classes({ element: 'download-button', modifiers: { disabled: !downloadingEnabled } })}
+          mods={['rounded']}
+          link={downloadingEnabled ? downloadLink : undefined}
+          disabled={!downloadingEnabled}
+          target='_self'
+        >
+          Download results
+        </Button>
+        {downloadRestriction && <span {...classes('download-restriction')}>{downloadRestriction}</span>}
+      </div>
+      <Pagination resultsCount={searchResults.length}/>
+    </div>
+  );
   let tableTemplate
   if (props.debug === 'true') {
     tableTemplate = <div {...classes()}>
-      <div {...classes('management-panel')}>
-        <div
-            {...classes({
-              element: 'download-button-wrapper',
-              extra: downloadingEnabled ? '' : tooltipClass().className,
-            })}
-            aria-label='Enter at least 3 letters of keyword'
-            data-tootik-conf='bottom'
-        >
-          <Button
-              {...classes({
-                element: 'download-button',
-                modifiers: {
-                  disabled: !downloadingEnabled
-                }
-              })}
-              mods={['rounded']}
-              link={downloadLink}
-              target='_self'
-          >
-            Download results
-          </Button>
-        </div>
-        <Pagination resultsCount={searchResults.length}/>
-      </div>
+      {managementPanel}
       <div {...classes('table-wrapper')}>
         <Table
             {...classes('table')}
@@ -180,31 +174,7 @@ function Results(props: IResultProps) {
     </div>;
   } else {
     tableTemplate = <div {...classes()}>
-      <div {...classes('management-panel')}>
-        <div
-            {...classes({
-              element: 'download-button-wrapper',
-              extra: downloadingEnabled ? '' : tooltipClass().className,
-            })}
-            aria-label='Enter at least 3 letters of keyword'
-            data-tootik-conf='bottom'
-        >
-          <Button
-              {...classes({
-                element: 'download-button',
-                modifiers: {
-                  disabled: !downloadingEnabled
-                }
-              })}
-              mods={['rounded']}
-              link={downloadLink}
-              target='_self'
-          >
-            Download results
-          </Button>
-        </div>
-        <Pagination resultsCount={searchResults.length}/>
-      </div>
+      {managementPanel}
       <div {...classes('table-wrapper')}>
         <Table
             {...classes('table')}
