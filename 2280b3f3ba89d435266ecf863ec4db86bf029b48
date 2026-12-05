@@ -1,0 +1,26 @@
+package-lock.json
+  s_b6d9fec0e66f77::t_e6297290277a6f 19,3437-3439
+package.json
+  s_b6d9fec0e66f77::t_2f4cdd2778e459 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2280b3f3ba89d435266ecf863ec4db86bf029b48",
+  "prompts": {},
+  "humans": {
+    "h_7f60897e49550e": {
+      "author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  },
+  "sessions": {
+    "s_b6d9fec0e66f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a218d5-85dd-7f32-a869-0da225eb4747",
+        "model": "unknown"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  }
+}

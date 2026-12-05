@@ -1,0 +1,27 @@
+src/modules/SearchTerms/components/List/components/Results/style.scss
+  s_6352b5ab475ac8::t_59933e1c1134c9 43-44
+src/modules/SearchTerms/components/List/components/Results/presenter.tsx
+  s_6352b5ab475ac8::t_59933e1c1134c9 57,84,87-103,107,177
+src/modules/Portal/components/AboutInfo/presenter.tsx
+  s_6352b5ab475ac8::t_59933e1c1134c9 64,66-67
+  s_6352b5ab475ac8::t_177d14f70bf145 48,68
+src/modules/SearchTerms/components/List/components/Results/container.ts
+  s_6352b5ab475ac8::t_59933e1c1134c9 61-62,64-66,80
+  s_6352b5ab475ac8::t_6dbc319504ce0d 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74003a630207ce3b1e9708e217d4ff48cafffdf5",
+  "prompts": {},
+  "sessions": {
+    "s_6352b5ab475ac8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21f0f-1190-7863-9ce8-5d16a0925c50",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "konstjar <user@example.com>"
+    }
+  }
+}

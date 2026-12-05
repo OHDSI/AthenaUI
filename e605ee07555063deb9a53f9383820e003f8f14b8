@@ -1,0 +1,21 @@
+package.json
+  s_6352b5ab475ac8::t_83eb88d3cbf6db 3
+package-lock.json
+  s_6352b5ab475ac8::t_48e2913816f3cd 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e605ee07555063deb9a53f9383820e003f8f14b8",
+  "prompts": {},
+  "sessions": {
+    "s_6352b5ab475ac8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21f0f-1190-7863-9ce8-5d16a0925c50",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "konstjar <user@example.com>"
+    }
+  }
+}
