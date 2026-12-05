@@ -40,6 +40,11 @@ function rootRoute(path: string): PlainRoute {
         onEnter: Auth.requireOnPathEnter,
       },
       {
+        path: 'download-history/open/:uuid',
+        component: require('./components/OpenDownload').default,
+        onEnter: Auth.requireOnPathEnter,
+      },
+      {
         path: 'download-history',
         component: require('./components/DownloadHistory').default,
         onEnter: Auth.requireOnPathEnter,
