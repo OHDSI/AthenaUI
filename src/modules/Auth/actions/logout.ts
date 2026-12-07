@@ -22,9 +22,22 @@
 
 import services from '../apiServices';
 import API from 'services/Api';
+import Auth from 'services/Auth';
 
-export function revokeLocalSession() {
-  return API.service('users/logout').create({});
+// The account switcher and user menu can request the same logout concurrently.
+let pending: { token: unknown, request: Promise<void> };
+
+export function revokeLocalSession(): Promise<void> {
+  const token = Auth.getAuthToken();
+  if (pending && pending.token === token) return pending.request;
+
+  const request = Promise.resolve(API.service('users/logout').create({})).then(() => {});
+  pending = { token, request };
+  const clear = () => {
+    if (pending && pending.request === request) pending = undefined;
+  };
+  request.then(clear, clear);
+  return request;
 }
 
 function logout() {

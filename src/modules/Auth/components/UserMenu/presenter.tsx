@@ -103,8 +103,9 @@ function UserMenu(props) {
                 logout();
               }}
               {...buttonProps(logout)}
+              aria-disabled={props.loggingOut}
             >
-              Logout
+              {props.loggingOut ? 'Signing out…' : 'Logout'}
             </Link>
           </div>
         </DropdownContent>
