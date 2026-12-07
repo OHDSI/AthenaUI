@@ -1,0 +1,35 @@
+package-lock.json
+  s_eba4ef0c92f739::t_a25fcd17ecd676 3,9
+package.json
+  s_eba4ef0c92f739::t_e16d97ef577b86 3
+src/modules/Auth/components/UserMenu/container.tsx
+  s_eba4ef0c92f739::t_7c7b6b75b2fc2a 57-67,73-74
+src/modules/Auth/components/UserMenu/presenter.tsx
+  s_eba4ef0c92f739::t_e4790db348817d 106,108
+src/modules/Auth/actions/logout.ts
+  s_c3aac454aa055e::t_e115de3e2796c1 25,27-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "541d844f1841eb707a7a43c32ccc67d7fc56d4ba",
+  "prompts": {},
+  "sessions": {
+    "s_c3aac454aa055e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a218d5-85dd-7f32-a869-0da225eb4747",
+        "model": "unknown"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    },
+    "s_eba4ef0c92f739": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a25267-cab4-78e0-95f5-f94543be02b4",
+        "model": "unknown"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  }
+}
