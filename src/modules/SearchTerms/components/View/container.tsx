@@ -67,8 +67,8 @@ class Term extends Component<ITermProps, { isFullscreen: boolean }> {
   componentWillReceiveProps(props: ITermProps) {
     if (this.props.termId !== props.termId) {
       this.props.fetch(props.termId);
-      this.props.fetchRelationships(props.termId, this.props.termFilters.standardsOnly);
-      this.props.fetchConceptAnyRelations(this.props.termId);
+      this.props.fetchRelationships(props.termId, props.termFilters.standardsOnly);
+      this.props.fetchConceptAnyRelations(props.termId);
     } else if (
         !isEqual(this.props.termFilters.levels, props.termFilters.levels)
         || !isEqual(this.props.termFilters.zoomLevel, props.termFilters.zoomLevel)) {
