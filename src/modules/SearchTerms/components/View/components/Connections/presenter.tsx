@@ -303,6 +303,8 @@ function printGraph(
     .attr('viewBox', `0 0 ${width} ${height}`);   
 
   const treeWrapper: any = svg.selectAll('g#wrapper');
+  // Shared nodes change position and current status when the hierarchy is re-centered.
+  treeWrapper.selectAll('*').remove();
   let initialZoom = 0.75;
   if (zoomLevel === 3) {
     // concept classes
@@ -321,6 +323,7 @@ function printGraph(
     .attr('width', width)
     .attr('height', conceptNameHeight);
   const conceptName = svg.selectAll('text#concept-name-text')
+    .text('')
     .attr('x', conceptNameLeftPadding)
     .attr('y', conceptNameTopPadding);
 
@@ -370,15 +373,8 @@ function printGraph(
 
     return term;
   });
-  const concepts = treeWrapper
-    .selectAll('g.node')
-    .data(termsFixed, (d: any) => d.id);
-  // remove all nodes
-  concepts
-    .exit()
-    .remove();
-
-  const wrappers = concepts
+  const wrappers = treeWrapper.selectAll('g.node')
+    .data(termsFixed)
     .enter()
     .append('svg:g')
   wrappers.attr('class', 'node')
@@ -386,16 +382,16 @@ function printGraph(
     .attr('height', d => getHeight(d, zoomLevel))
     .attr('width', d => getWidth(d, zoomLevel))
     .classed('clickable', zoomLevel === 4)
-    .on('click', (d: GraphNode) => {
+    .on('click', (_event: MouseEvent, d: GraphNode) => {
       if (zoomLevel === 4) {
         redirect(d.id);
       }
     })
-    .on('mouseover', (d: GraphNode) => {
+    .on('mouseover', (_event: MouseEvent, d: GraphNode) => {
       clearTimeout(captionTransitionTimeout);
       conceptName.text(getHint(d, zoomLevel));
     })
-    .on('mouseout', (d: GraphNode) => {
+    .on('mouseout', () => {
       captionTransitionTimeout = setTimeout(() => conceptName.text(''), 300);
     })
     .attr('transform', (d: GraphNode) => {
@@ -475,13 +471,8 @@ function printGraph(
       });
   }
 
-  const connections = treeWrapper.selectAll('path.link')
-    .data(links, (d: any) => `${d.source}-${d.target}`);
-  // remove all connections
-  connections
-    .exit()
-    .remove();
-  const connectors = connections
+  const connectors = treeWrapper.selectAll('path.link')
+    .data(links)
     .enter()
     .insert('path', 'g')
     .attr('class', 'link')
