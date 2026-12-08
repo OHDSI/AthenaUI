@@ -54,16 +54,24 @@ class UserMenu extends Component<IUserMenuProps & IUserMenuStatefulDispatch, {}>
     }
   }
 
-  state = { logoutError: '' };
+  state = { logoutError: '', loggingOut: false };
+
+  private logout = async () => {
+    if (this.state.loggingOut) return;
+    this.setState({ loggingOut: true, logoutError: '' });
+    try {
+      await this.props.logout();
+    } catch (error) {
+      this.setState({ loggingOut: false, logoutError: 'Could not log out. Please try again.' });
+    }
+  };
 
   render() {
     return presenter({
       ...this.props,
       logoutError: this.state.logoutError,
-      logout: () => {
-        this.setState({ logoutError: '' });
-        return this.props.logout().catch(() => this.setState({ logoutError: 'Could not log out. Please try again.' }));
-      },
+      loggingOut: this.state.loggingOut,
+      logout: this.logout,
     });
   }
 }
