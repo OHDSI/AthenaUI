@@ -1,0 +1,33 @@
+package-lock.json
+  s_c3aac454aa055e::t_9f40222c65336e 3,9
+package.json
+  s_c3aac454aa055e::t_f458e14ae75d25 3
+src/modules/SearchTerms/components/View/components/Connections/presenter.tsx
+  s_b6d9fec0e66f77::t_3dcb4edce787a4 306-307,326,376-377,385,390,394,474-475
+src/modules/SearchTerms/components/View/container.tsx
+  s_b6d9fec0e66f77::t_e34b0df1ffeb1d 70-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a526bfdd5a9a1e47397ca69ab5061e1b009a78c4",
+  "prompts": {},
+  "sessions": {
+    "s_b6d9fec0e66f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a218d5-85dd-7f32-a869-0da225eb4747",
+        "model": "unknown"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    },
+    "s_c3aac454aa055e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a218d5-85dd-7f32-a869-0da225eb4747",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "konstjar <iaroshovets@ohdsi.org>"
+    }
+  }
+}
