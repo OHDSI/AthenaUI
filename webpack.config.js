@@ -1,5 +1,6 @@
 const webpack = require('webpack');
 const path = require('path');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 const sourcePath = path.join(__dirname, './src');
@@ -61,7 +62,7 @@ module.exports = function(env) {
           test: /\.scss$/,
           use: [
             {
-              loader: "style-loader"
+              loader: mode === ENV_TYPE.PRODUCTION ? MiniCssExtractPlugin.loader : 'style-loader'
             },
             {
               loader: "css-loader",
@@ -123,6 +124,9 @@ module.exports = function(env) {
       ],
     },
     plugins: [
+      ...(mode === ENV_TYPE.PRODUCTION
+        ? [new MiniCssExtractPlugin({ filename: 'app.[contenthash].css' })]
+        : []),
       new HtmlWebpackPlugin({
         inject: false,
         hash: true,

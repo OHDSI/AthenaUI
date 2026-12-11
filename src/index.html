@@ -3,9 +3,16 @@
 <head>
     <title>Athena</title>
     <meta charset="utf-8">
+    <% if (htmlWebpackPlugin.files.css.length) { %>
+    <link rel="preload" as="script" href="<%= htmlWebpackPlugin.files.js[0] %>">
+    <link rel="preload" as="font" href="/fonts/HelveticaNeue.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/fonts/Montserrat-SemiBold.woff2" type="font/woff2" crossorigin>
+    <% htmlWebpackPlugin.files.css.forEach(function (href) { %>
+    <link rel="stylesheet" href="<%= href %>">
+    <% }); } %>
 </head>
 <body>
 <div id="app"></div>
-<script src="<%= htmlWebpackPlugin.files.js %>" charset="UTF-8"></script>
+<script src="<%= htmlWebpackPlugin.files.js[0] %>" charset="UTF-8"></script>
 </body>
 </html>
