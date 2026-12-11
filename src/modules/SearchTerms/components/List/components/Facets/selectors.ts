@@ -53,19 +53,36 @@ const getRawFacets = (state: Object) => get(state, 'searchTerms.terms.queryResul
 const getRawInitialValues = (state: Object) => get(state, 'routing.locationBeforeTransitions.query') || {};
 const getRawValues = (state: Object) => get(state, `form.${forms.filter}.values.filter`, { });
 
+function toList(value: any): Array<string> {
+  if (value === undefined || value === null || value === '') {
+    return [];
+  }
+  return (Array.isArray(value) ? value : [value]).map(item => String(item));
+}
+
+// Options with no matching concepts are hidden, except ones the user has
+// already selected: those must stay visible so they can still be unchecked.
 const getFacets = createSelector(
   getRawFacets,
-  (rawFacets: map) => Object.keys(rawFacets).map(facet => ({
-    faceted: true,
-    label: getFacetTitle(facet),
-    name: getFacetKey(facet),
-    type: types.enumMulti,
-    options: Object.keys(rawFacets[facet]).map(option => ({
-      facetCount: rawFacets[facet][option],
-      label: `${option} (${rawFacets[facet][option]})`,
-      value: option,
-    })),
-  })),
+  getRawValues,
+  getRawInitialValues,
+  (rawFacets: map, values: map, initialValues: map) => Object.keys(rawFacets).map((facet) => {
+    const name = getFacetKey(facet);
+    const selected = [...toList(values[name]), ...toList(initialValues[name])];
+    return {
+      faceted: true,
+      label: getFacetTitle(facet),
+      name,
+      type: types.enumMulti,
+      options: Object.keys(rawFacets[facet])
+        .filter(option => rawFacets[facet][option] > 0 || selected.includes(option))
+        .map(option => ({
+          facetCount: rawFacets[facet][option],
+          label: `${option} (${rawFacets[facet][option]})`,
+          value: option,
+        })),
+    };
+  }),
 );
 
 function makeFilterFormValues(rawValues: map): initialFormState {
