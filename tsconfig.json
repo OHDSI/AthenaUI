@@ -11,10 +11,10 @@
     "outDir": "ts-build",
     "rootDir": "src",
     "jsx": "react",
+    "lib": ["dom", "dom.iterable", "es2017"],
     "types": [
       "react",
-      "redux",
-      "core-js"
+      "redux"
     ]
   },
   "exclude": [
