@@ -20,18 +20,20 @@
  *
  */
 
+import staticAsset from 'const/staticAsset';
+
 const images = {
   header: {
-    logo: '/icons/Header/logo_Athena_2.png',
+    logo: staticAsset('/icons/Header/logo_Athena_2.png'),
   },
   search:{
-    conditions:'/icons/Search/conditions.svg',
-    devices:'/icons/Search/devices.svg',
-    drugs:'/icons/Search/drugs.svg',
-    measurements:'/icons/Search/measurements.svg',
-    negotiation:'/icons/Search/negotiation.svg',
-    procedures:'/icons/Search/procedures.svg',
-    observations:'/icons/Search/observations.svg',
+    conditions: staticAsset('/icons/Search/conditions.svg'),
+    devices: staticAsset('/icons/Search/devices.svg'),
+    drugs: staticAsset('/icons/Search/drugs.svg'),
+    measurements: staticAsset('/icons/Search/measurements.svg'),
+    negotiation: staticAsset('/icons/Search/negotiation.svg'),
+    procedures: staticAsset('/icons/Search/procedures.svg'),
+    observations: staticAsset('/icons/Search/observations.svg'),
   }
 };
 

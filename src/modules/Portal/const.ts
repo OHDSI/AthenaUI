@@ -20,6 +20,7 @@
  *
  */
 
+import staticAsset from 'const/staticAsset';
 import keyMirror = require('keymirror');
 
 const actionTypes = keyMirror({
@@ -38,7 +39,7 @@ const paths = {
 };
 
 const images = {
-  logo: '/icons/logo/logo_odys.svg',
+  logo: staticAsset('/icons/logo/logo_odys.svg'),
 };
 
 const LICENSE_AGREEMENT_KEY = 'license-agreement';
