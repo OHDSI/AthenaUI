@@ -1,4 +1,5 @@
 const webpack = require('webpack');
+const { createHash } = require('node:crypto');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -7,6 +8,26 @@ const sourcePath = path.join(__dirname, './src');
 const outPath = path.join(__dirname, './dist');
 
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+// Webpack rewrites the license filename inside the JS during realContentHash.
+// Hash the final bytes, after both that rewrite and HTML minification.
+class AssetIntegrityPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap('AssetIntegrityPlugin', compilation => {
+      compilation.hooks.processAssets.tap({
+        name: 'AssetIntegrityPlugin',
+        stage: webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
+      }, () => {
+        compilation.updateAsset('index.html', source => new webpack.sources.RawSource(
+          source.source().toString().replace(/SRI:\/([\w.-]+)/g, (_, name) => {
+            const bytes = compilation.getAsset(name).source.buffer();
+            return 'sha384-' + createHash('sha384').update(bytes).digest('base64');
+          })
+        ));
+      });
+    });
+  }
+}
 
 const ENV_TYPE = {
   DEV: 'development',
@@ -125,7 +146,7 @@ module.exports = function(env) {
     },
     plugins: [
       ...(mode === ENV_TYPE.PRODUCTION
-        ? [new MiniCssExtractPlugin({ filename: 'app.[contenthash].css' })]
+        ? [new MiniCssExtractPlugin({ filename: 'app.[contenthash].css' }), new AssetIntegrityPlugin()]
         : []),
       new HtmlWebpackPlugin({
         inject: false,
@@ -137,19 +158,19 @@ module.exports = function(env) {
         patterns: [
           {
             from: path.join(__dirname, 'node_modules/arachne-ui-components/lib/resources/fonts'),
-            to: path.join(outPath, 'fonts')
+            to: 'fonts'
           },
           {
             from: path.join(__dirname, 'node_modules/arachne-ui-components/lib/resources/material-design-icons/iconfont'),
-            to: path.join(outPath, 'fonts')
+            to: 'fonts'
           },
           {
             from: path.join(__dirname, 'resources/icons'),
-            to: path.join(outPath, 'icons')
+            to: 'icons'
           },
           {
             from: path.join(sourcePath, 'robots.txt'),
-            to: path.join(outPath, 'robots.txt')
+            to: 'robots.txt'
           },
         ],
       }),

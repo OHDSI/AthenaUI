@@ -29,6 +29,21 @@ npm run build
 ```
 The compiled application is written to `dist/`.
 
+### Serving public assets from a CDN
+
+The default build works at the application origin. The production HTML
+includes SHA-384 integrity values for the script preload and stylesheet.
+Check them after building with `node --test helpers/staticAssets.test.js`.
+
+A reverse proxy can point the preload, stylesheet, font preloads and
+favicon at a dedicated HTTPS origin. Use anonymous CORS for the script
+and stylesheet. A deployment that bootstraps the application should load
+the exact preloaded script URL with its integrity value and retain the
+original local script path for retry. The entry script determines the
+origin for icons, and CSS font URLs resolve against the stylesheet.
+Keep the HTML, browser checks, authentication, API and downloads on the
+application origin. No CDN host is compiled into the bundle.
+
 ### Package into the Athena Jar
 
 The Jar is built from the [Athena](https://github.com/OHDSI/Athena) repository, which checks this
