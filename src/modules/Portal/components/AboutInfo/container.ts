@@ -59,7 +59,7 @@ function mapStateToProps(state) {
     buildId: get(state, 'portal.buildInfo.queryResult.buildId'),
     isLoading: get(state, 'portal.buildInfo.isLoading'),
     projectVersion: get(state, 'portal.buildInfo.queryResult.projectVersion'),
-    vocabularyReleaseVersion: get<string>(state, 'portal.vocabularyReleaseVersion.queryResult.vocabularyVersion'),
+    vocabularyReleaseVersion: get(state, 'portal.vocabularyReleaseVersion.queryResult.vocabularyVersion'),
   };
 }
 

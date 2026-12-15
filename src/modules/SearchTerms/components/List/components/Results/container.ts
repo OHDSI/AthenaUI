@@ -60,7 +60,7 @@ function mapStateToProps(state: Object): IResultStateProps {
   });
   const queryResult = get(state, 'searchTerms.terms.queryResult');
   const loading = get(state, 'searchTerms.terms.isLoading', false);
-  const keyword = get<string>(searchLocation, 'query.query') || '';
+  const keyword = get(searchLocation, 'query.query') || '';
   const downloadRestriction = get(queryResult, 'csvDownloadRestriction',
     keyword.length < 3 ? 'Enter at least 3 characters in the search box to download results.' : null);
   const downloadingEnabled = Boolean(queryResult && !loading && !downloadRestriction);
