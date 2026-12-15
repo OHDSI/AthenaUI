@@ -4,11 +4,12 @@
     <title>Athena</title>
     <meta charset="utf-8">
     <% if (htmlWebpackPlugin.files.css.length) { %>
-    <link rel="preload" as="script" href="<%= htmlWebpackPlugin.files.js[0] %>">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preload" as="script" href="<%= htmlWebpackPlugin.files.js[0] %>" integrity="SRI:<%= htmlWebpackPlugin.files.js[0].split('?')[0] %>">
     <link rel="preload" as="font" href="/fonts/HelveticaNeue.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/fonts/Montserrat-SemiBold.woff2" type="font/woff2" crossorigin>
     <% htmlWebpackPlugin.files.css.forEach(function (href) { %>
-    <link rel="stylesheet" href="<%= href %>">
+    <link rel="stylesheet" href="<%= href %>" integrity="SRI:<%= href.split('?')[0] %>">
     <% }); } %>
 </head>
 <body>
