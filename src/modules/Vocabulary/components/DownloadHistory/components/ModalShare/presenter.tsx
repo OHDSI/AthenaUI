@@ -44,6 +44,7 @@ function ModalShare(props: IModalProps) {
       <Modal modal={modal} title='Share vocabulary' >
       <form
           {...classes('share-form')}
+          noValidate
           onSubmit={handleSubmit(share)}
         >
         {props.error && <div role="alert"><FormError error={props.error} /></div>}

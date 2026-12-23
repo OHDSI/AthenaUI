@@ -6,7 +6,7 @@ import { modal, paths, forms } from 'modules/Vocabulary/const';
 import { get } from 'lodash';
 import presenter from './presenter';
 import { IModalProps, IModalStateProps, IModalDispatchProps } from './presenter';
-import * as URI from "urijs";
+import { emailError } from 'services/email';
 import { reduxForm, reset, SubmissionError } from 'redux-form';
 
 class ModalShare extends Component<IModalProps, {}> {
@@ -56,6 +56,10 @@ function mergeProps(
         const emails: string[] = (values.emailList || []).map(email => (email || '').trim());
         if (emails.length > 100 || emails.some(email => !email || email.length > 255 || email.includes(','))) {
           throw new SubmissionError({ _error: 'Enter up to 100 email addresses, one per field, or remove all fields to clear sharing.' });
+        }
+        for (const email of emails) {
+          const error = emailError(email);
+          if (error) throw new SubmissionError({ _error: error });
         }
         return dispatchProps.shareBundle({ emailList: emails.join(',') }, id)
           .then(() => dispatchProps.close())
