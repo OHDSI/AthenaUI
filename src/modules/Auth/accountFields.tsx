@@ -1,3 +1,4 @@
+import { emailError } from 'services/email';
 import * as React from 'react';
 import { Field, SubmissionError } from 'redux-form';
 import { Button, Fieldset, FormInput } from 'arachne-ui-components';
@@ -11,27 +12,6 @@ interface TextRule {
 
 // Match Java String.isBlank(), including its treatment of non-breaking spaces.
 const blank = /^[\u0009-\u000d\u001c-\u0020\u1680\u2000-\u2006\u2008-\u200a\u2028\u2029\u205f\u3000]*$/;
-// The API accepts quoted and international local parts as well as dot-separated atoms.
-const atom = "[a-z0-9!#$%&'*+/=?^_`{|}~\\u0080-\\uffff-]+";
-const quoted = /"(?:[a-z0-9!#$%&'*.(),<>\[\]:; @+/=?^_`{|}~\u0080-\uffff-]|\\["\\])+"/i;
-const word = '(?:' + atom + '|' + quoted.source + ')';
-const localPart = new RegExp('^' + word + '(?:\\.' + word + ')*$', 'i');
-const domainLabel = /^[a-z0-9!#$%&'*+/=?^_`{|}~\u0080-\uffff]+(?:-+[a-z0-9!#$%&'*+/=?^_`{|}~\u0080-\uffff]+)*$/i;
-
-function validEmail(value: string) {
-  const at = value.lastIndexOf('@');
-  if (at < 1 || at > 64 || !localPart.test(value.slice(0, at))) return false;
-  const domain = value.slice(at + 1);
-  if (/^\[\d{1,3}(?:\.\d{1,3}){3}\]$/.test(domain)) return true;
-  if (/^\[IPv6:[a-f0-9:.]+\]$/i.test(domain)) {
-    try {
-      return !!new URL('http://[' + domain.slice(6, -1) + ']').hostname;
-    } catch (_) {
-      return false;
-    }
-  }
-  return domain.split('.').every(label => label.length <= 63 && domainLabel.test(label));
-}
 
 function AccountInput(props) {
   const { required, minLength, maxLength, type } = props;
@@ -50,7 +30,7 @@ function textField(name: string, placeholder: string, rule: TextRule, tabindex?:
       if (rule.required && blank.test(value)) return 'This field is required.';
       if (rule.minLength && value.length < rule.minLength) return 'Enter at least ' + rule.minLength + ' characters.';
       if (rule.maxLength && value.length > rule.maxLength) return 'Use at most ' + rule.maxLength + ' characters.';
-      if (rule.type === 'email' && !validEmail(value)) return 'Enter a valid email address.';
+      if (rule.type === 'email') return emailError(value);
       if (rule.type === 'password' && new TextEncoder().encode(value).length > 72) {
         return 'Use at most 72 UTF-8 bytes for your password.';
       }
