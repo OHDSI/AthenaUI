@@ -27,6 +27,7 @@ import * as superagent from 'superagent';
 import { get, set } from 'lodash';
 import { SubmissionError } from 'redux-form';
 import Auth from 'services/Auth';
+import { discardRejectedSession } from 'services/sessionRecovery';
 import { Api as OhdsiApi } from 'ohdsi-ui-toolbox';
 
 import { authTokenName } from 'const';
@@ -53,15 +54,11 @@ function protectedSuperagent(method: string, url: string): any {
     if (response.get('Athena-Session-Invalid') !== 'true' || (method.toUpperCase() !== 'GET' && response.status !== 403)) {
       return;
     }
-    const rejected = request.get(authTokenName);
-    if (!rejected || rejected !== Auth.getAuthToken()) {
-      return;
+    if (discardRejectedSession(window.localStorage, authTokenName, request.get(authTokenName), Auth.getAuthToken())) {
+      // Re-enter the route guard with the original path, query and fragment.
+      // This also drops any private data still present in the old Redux store.
+      window.location.reload();
     }
-    // A later sign-in in another tab may already have replaced this token.
-    if (window.localStorage.getItem(authTokenName) === rejected) {
-      window.localStorage.removeItem(authTokenName);
-    }
-    window.location.reload();
   });
 
   request.retry(1, (error, response) => {
