@@ -26,12 +26,13 @@ import actions from 'modules/Admin/actions';
 import { connect } from "react-redux";
 import * as URI from 'urijs';
 import presenter, { IStatisticsDispatchProps, IStatisticsProps, IStatisticsStateProps } from "./presenter";
-import { getSorting, getStatisticFilterForQuery } from './components/selectors';
+import { getSorting, getStatisticFilterForQuery, getStatisticsPage } from './components/selectors';
 import { SortingParams } from "modules/Admin/actions/statistics";
 import { apiPaths } from 'modules/Admin/const';
 import { get } from "lodash";
 
 class Statistics extends Component<IStatisticsProps, {}> {
+    private appliedQuery: IStatisticsStateProps['filter'] & SortingParams;
 
     constructor() {
         super();
@@ -40,16 +41,21 @@ class Statistics extends Component<IStatisticsProps, {}> {
     }
 
     componentDidMount(): void {
-        this.runSearch(null);
+        this.runSearch();
     }
 
     runSearch(sorting?: SortingParams) {
-        const query = {
+        this.appliedQuery = {
             ...this.props.filter,
             ...this.props.sorting,
             ...sorting,
         };
-        this.props.loadStatistics(query);
+        this.loadPage(1);
+    }
+
+    loadPage(page: number) {
+        // Paging should not silently submit edits to the filter form.
+        this.props.loadStatistics({...this.appliedQuery, page});
     }
 
     downloadCSV() {
@@ -63,6 +69,7 @@ class Statistics extends Component<IStatisticsProps, {}> {
         return presenter({
             ...this.props,
             runSearch: this.runSearch,
+            loadPage: page => this.loadPage(page),
             downloadCSV: this.downloadCSV
         });
     }
@@ -75,8 +82,9 @@ const mapDispatchToProps = {
 function mapStateToProps(state: Object): IStatisticsStateProps {
     const filter = getStatisticFilterForQuery(state);
     const sorting = getSorting(state);
-    const isLoading=  get(state, 'admin.statistics.isLoading', false);
-    return {sorting, filter, isLoading};
+    const isLoading = get(state, 'admin.statistics.isLoading', false);
+    const {page, hasNext} = getStatisticsPage(state);
+    return {sorting, filter, isLoading, page, hasNext};
 }
 
 export default connect<IStatisticsStateProps, IStatisticsDispatchProps, {}>(
