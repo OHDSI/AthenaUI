@@ -1,6 +1,6 @@
 {
   "name": "AthenaUI",
-  "version": "1.19.10",
+  "version": "1.19.11",
   "main": "public/index.js",
   "license": "Apache-2.0",
   "repository": {
@@ -58,7 +58,7 @@
     "whatwg-fetch": "^3.6.20"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.20",
+    "@babel/core": "^7.29.21",
     "@babel/plugin-proposal-decorators": "^7.29.17",
     "@babel/plugin-proposal-function-sent": "^7.29.20",
     "@babel/plugin-proposal-throw-expressions": "^7.29.17",
@@ -87,9 +87,9 @@
     "style-loader": "^4.0.0",
     "ts-loader": "^9.6.2",
     "typescript": "~5.9.3",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.4",
     "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^6.3.0"
+    "webpack-dev-server": "^6.4.1"
   },
   "overrides": {
     "node-fetch": "^2.7.0",
@@ -104,8 +104,9 @@
     "react-sanfona": {
       "uuid": "^11.1.1"
     },
-    "css-select": {
-      "css-what": "8.1.0"
+    "renderkid": {
+      "css-select": "7.0.0",
+      "htmlparser2": "12.0.0"
     }
   }
 }

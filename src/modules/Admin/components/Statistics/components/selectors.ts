@@ -27,19 +27,34 @@ import * as moment from "moment";
 import { commonDateFormat } from "../../../../../const/formats";
 
 interface DownloadRecord {
-    vocabularyName: string,
     code: string,
     userName: string,
+    email: string,
     organization: string,
     date: string,
 
 }
 
-const getRawDownloadRecord = (state: Object) => get(state, 'admin.statistics.queryResult') || [];
+interface StatisticsPage {
+    records: DownloadRecord[];
+    page: number;
+    hasNext: boolean;
+}
+
+const getStatisticsPage = createSelector(
+    (state: Object) => get(state, 'admin.statistics.queryResult'),
+    (result: StatisticsPage | DownloadRecord[]): StatisticsPage => {
+        // A previous backend can still return the original array during a rollback.
+        if (result && !Array.isArray(result)) {
+            return result;
+        }
+        return {records: Array.isArray(result) ? result : [], page: 1, hasNext: false};
+    }
+);
 
 const getDownloadHistoryRecords = createSelector(
-    getRawDownloadRecord,
-    (rawResults: [DownloadRecord]) => rawResults.map((downloadRecord: DownloadRecord, index: number) => ({
+    getStatisticsPage,
+    ({records}) => records.map((downloadRecord: DownloadRecord, index: number) => ({
         ...downloadRecord,
         // for redux-form
         index,
@@ -67,6 +82,7 @@ export default {getDownloadHistoryRecords};
 
 export {
     DownloadRecord,
+    getStatisticsPage,
     getSorting,
     getStatisticFilter,
     getStatisticFilterForQuery
