@@ -15,7 +15,7 @@ git clone https://github.com/OHDSI/AthenaUI.git
 ### Install npm packages
 
 Use Node.js 24 to match the Athena Maven build. Install from the lockfile
-so the development server and the webpack error renderer use the tested versions.
+so development and production builds use the tested versions.
 
 ```
 cd AthenaUI
