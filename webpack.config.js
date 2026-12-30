@@ -1,5 +1,6 @@
 const webpack = require('webpack');
 const { createHash } = require('node:crypto');
+const { readFileSync } = require('node:fs');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -7,23 +8,41 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const sourcePath = path.join(__dirname, './src');
 const outPath = path.join(__dirname, './dist');
 
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-
-// Webpack rewrites the license filename inside the JS during realContentHash.
-// Hash the final bytes, after both that rewrite and HTML minification.
-class AssetIntegrityPlugin {
+// Emit the entry page after realContentHash has finalized the JS and CSS.
+// The reverse proxy matches the unquoted entry URLs and adjacent integrity attributes.
+class IndexHtmlPlugin {
   apply(compiler) {
-    compiler.hooks.thisCompilation.tap('AssetIntegrityPlugin', compilation => {
+    const template = path.join(sourcePath, 'index.html');
+    compiler.hooks.thisCompilation.tap('IndexHtmlPlugin', compilation => {
+      compilation.fileDependencies.add(template);
       compilation.hooks.processAssets.tap({
-        name: 'AssetIntegrityPlugin',
+        name: 'IndexHtmlPlugin',
         stage: webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
       }, () => {
-        compilation.updateAsset('index.html', source => new webpack.sources.RawSource(
-          source.source().toString().replace(/SRI:\/([\w.-]+)/g, (_, name) => {
-            const bytes = compilation.getAsset(name).source.buffer();
-            return 'sha384-' + createHash('sha384').update(bytes).digest('base64');
-          })
-        ));
+        const files = compilation.entrypoints.get('main').getFiles();
+        const script = files.find(file => file.endsWith('.js'));
+        const styles = files.filter(file => file.endsWith('.css'));
+        const production = compiler.options.mode === 'production';
+        if (!script || (production && !styles.length)) {
+          throw new Error('Missing main entry assets for index.html');
+        }
+
+        const url = file => `/${file}?${compilation.hash}`;
+        const integrity = file => {
+          const bytes = compilation.getAsset(file).source.buffer();
+          return 'sha384-' + createHash('sha384').update(bytes).digest('base64');
+        };
+        const links = production ? [
+          '<link rel=icon href=/favicon.ico>',
+          `<link rel=preload as=script href=${url(script)} integrity=${integrity(script)}>`,
+          '<link rel=preload as=font href=/fonts/HelveticaNeue.woff2 type=font/woff2 crossorigin>',
+          '<link rel=preload as=font href=/fonts/Montserrat-SemiBold.woff2 type=font/woff2 crossorigin>',
+          ...styles.map(file => `<link rel=stylesheet href=${url(file)} integrity=${integrity(file)}>`),
+        ] : [];
+        const html = readFileSync(template, 'utf8')
+          .replace('<!-- entry-links -->', links.join('\n    '))
+          .replace('{{scriptUrl}}', url(script));
+        compilation.emitAsset('index.html', new webpack.sources.RawSource(html));
       });
     });
   }
@@ -146,16 +165,12 @@ module.exports = function(env) {
     },
     plugins: [
       ...(mode === ENV_TYPE.PRODUCTION
-        ? [new MiniCssExtractPlugin({ filename: 'app.[contenthash].css' }), new AssetIntegrityPlugin()]
+        ? [new MiniCssExtractPlugin({ filename: 'app.[contenthash].css' })]
         : []),
-      new HtmlWebpackPlugin({
-        inject: false,
-        hash: true,
-        template: 'index.html',
-        favicon: 'favicon.ico',
-      }),
+      new IndexHtmlPlugin(),
       new CopyWebpackPlugin({
         patterns: [
+          { from: 'favicon.ico', to: 'favicon.ico' },
           {
             from: path.join(__dirname, 'node_modules/arachne-ui-components/lib/resources/fonts'),
             to: 'fonts'

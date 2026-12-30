@@ -22,3 +22,14 @@ test('the production preload and stylesheet match the final emitted bytes', () =
     }
   }
 });
+
+test('the entry page includes the favicon, both font preloads and one script', () => {
+  assert.match(html, /<link rel=icon href=\/favicon\.ico>/);
+  assert.ok(readFileSync(path.join(dist, 'favicon.ico')).length > 0);
+  assert.deepEqual(Array.from(html.matchAll(/as=font href=(\/fonts\/[^ >]+)/g), m => m[1]), [
+    '/fonts/HelveticaNeue.woff2',
+    '/fonts/Montserrat-SemiBold.woff2',
+  ]);
+  assert.equal((html.match(/<script\b/g) || []).length, 1);
+  assert.doesNotMatch(html, /\{\{scriptUrl\}\}|<!-- entry-links -->|SRI:|<%/);
+});
