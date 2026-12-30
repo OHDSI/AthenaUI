@@ -1,6 +1,6 @@
 {
   "name": "AthenaUI",
-  "version": "1.19.11",
+  "version": "1.19.12",
   "main": "public/index.js",
   "license": "Apache-2.0",
   "repository": {
