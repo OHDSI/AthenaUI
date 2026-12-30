@@ -80,7 +80,6 @@
     "babel-loader": "^9.2.1",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
-    "html-webpack-plugin": "^5.6.8",
     "mini-css-extract-plugin": "2.10.2",
     "sass": "^1.109.0",
     "sass-loader": "^16.0.8",
@@ -103,10 +102,6 @@
     "json5": "^2.2.3",
     "react-sanfona": {
       "uuid": "^11.1.1"
-    },
-    "renderkid": {
-      "css-select": "7.0.0",
-      "htmlparser2": "12.0.0"
     }
   }
 }
